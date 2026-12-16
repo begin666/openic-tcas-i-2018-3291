@@ -1,0 +1,61 @@
+{
+  "paperUid": "TCAS-I-2018-3291",
+  "paperTitle": "An Area Efficient 1024-Point Low Power Radix-2² FFT Processor With Feed-Forward Multiple Delay Commutators",
+  "reference": "IEEE TCAS-I 2018, DOI 10.1109/TCSI.2018.2831007",
+  "specVersion": "0.2-draft",
+  "challenge_level": "L1",
+  "category": "数字集成电路",
+  "runId": "run-c9c4f86d51c8",
+  "mode": "solo",
+  "agentToolchain": "WorkBuddy / Xiaomi MiMo-V2.6-Pro",
+  "design": {
+    "top": "fft1024_top",
+    "points": 1024,
+    "radix": "radix-2 dual-lane + DIT recombination",
+    "inputFormat": "16-bit fixed-point complex (Q0.15 components)",
+    "outputFormat": "28-bit datapath, 22-bit effective (frac=11)",
+    "samplesPerCycle": 2,
+    "frameIntervalCycles": 512,
+    "pipelineLatencyCycles": 521
+  },
+  "verification": {
+    "referenceModel": "bit-true fixed-point radix-2 DIF (algorithm-order matched to RTL)",
+    "rtlRegression": "PASS 20/20 frames, 0 mismatch (impulse/tone/stream, seed 3291)",
+    "gateSimequivalence": "PASS 20/20 frames, 0 mismatch (post-synthesis netlist, LEC substitute)",
+    "sqnrTone": "83.3 dB",
+    "sqnrStreamMin": "84.8 dB",
+    "sqnrUniformWordlengthControl": "57.7 dB"
+  },
+  "synthesis": {
+    "tool": "Design Compiler (logic synthesis, compile_ultra)",
+    "library": "Generic 130nm CMOS open-source standard-cell library (cross-process baseline)",
+    "corners": ["tt 25C 1.80V", "ss 100C 1.60V", "ff -40C 1.95V"],
+    "clockTargetsMHz": [50, 400, 600],
+    "results": {
+      "50MHz": "TT setup MET (data arrival 19.42 ns / period 20 ns)",
+      "400MHz": "TT setup VIOLATED, WNS=-2.88 ns, Fmax~186 MHz",
+      "600MHz": "not closed (WNS~-5 ns class)"
+    },
+    "areaTotal": "3.62e6 library area units (cross-process, ROM logic-expanded)",
+    "sequentialCells": 115472,
+    "powerVectorless_mW": 244,
+    "sta": {
+      "ttSetup": "MET @50MHz",
+      "ssSetup": "VIOLATED -23.14 ns (arrival 42.39 ns, Fmax~21 MHz)",
+      "ffHold": "MET +0.08 ns"
+    }
+  },
+  "limitations": [
+    "No authorized Generic 65nm CMOS library in environment → same-process PPA blocked (受阻).",
+    "Cross-process PPA listed separately; not mixed with paper numbers.",
+    "Power is vectorless synthesis estimate; no post-layout parasitics (L2/L3).",
+    "Paper PDF not bundled (legally self-supplied); architecture details follow TASK.md 0.2-draft.",
+    "Truncation schedule stages 5-8 (1 LSB) provisional pending paper §V cross-check."
+  ],
+  "compliance": {
+    "disclaimerVersion": "2026-12-11-v1",
+    "localExecutionOnly": true,
+    "noCommercialPdkUpload": true,
+    "metricsAndReportLocalUntilAuthorized": true
+  }
+}

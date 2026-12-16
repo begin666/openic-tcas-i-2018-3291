@@ -1,0 +1,54 @@
+{
+  "paperUid": "TCAS-I-2018-3291",
+  "challenge_level": "L1",
+  "specs": [
+    {
+      "label": "低压吞吐",
+      "target": "100 MSample/s",
+      "achieved": "100 MSample/s（2样本/拍 × 50 MHz；RTL 与门级后仿已验证帧间隔 512 拍；跨工艺综合 TT 角 50 MHz 约束 MET）"
+    },
+    {
+      "label": "低压功耗",
+      "target": "5.8 mW",
+      "achieved": "不可比（跨工艺/电压，估算）：开源 130nm 标准单元库 1.8 V 无向量估算 244 mW @50 MHz；论文 0.4 V/65nm 结果不可直接对标"
+    },
+    {
+      "label": "低压每帧能耗",
+      "target": "59.3 nJ/FFT",
+      "achieved": "不可比（跨工艺/电压，估算）：按 244 mW 与 512 周期/帧折算约 2500 nJ/FFT；非论文工况"
+    },
+    {
+      "label": "双路吞吐",
+      "target": "800 MSample/s",
+      "achieved": "架构支持 2 样本/拍；跨工艺 TT 综合 Fmax≈186 MHz（400 MHz 约束 WNS=-2.88 ns）→ 约 372 MSample/s，未达 800"
+    },
+    {
+      "label": "工作功耗",
+      "target": "60.3 mW",
+      "achieved": "不可比（跨工艺/电压）：同工艺 65nm 授权库缺失，同工艺功耗受阻；仅保留跨工艺估算且不混排"
+    },
+    {
+      "label": "每帧能耗",
+      "target": "77.2 nJ/FFT",
+      "achieved": "不可比（跨工艺/电压）：同工艺 65nm 授权库缺失，同工艺能耗受阻"
+    },
+    {
+      "label": "最高时钟",
+      "target": "600 MHz",
+      "achieved": "未达成（跨工艺）：TT 综合 Fmax≈186 MHz；SS 慢角（1.60V/100°C）STA 到达 42.39 ns → Fmax≈21 MHz；600 MHz 约束 WNS≈-5 ns 未收敛"
+    },
+    {
+      "label": "峰值吞吐",
+      "target": "1200 MSample/s",
+      "achieved": "未达成：对应 600 MHz×2 样本/拍；当前跨工艺 TT 上限约 372 MSample/s"
+    }
+  ],
+  "notes": [
+    "L1 · RTL 与综合基线：可综合 RTL + 位真值参考模型 + 自检 TB + 回归 + SDC + 综合网表 + 门级后仿（等价性替代）+ 前端 STA + PPA 基线。",
+    "功能正确性：RTL 与门级后仿各 20 帧（impulse/tone/stream，种子 3291）与位真值金标准逐点一致（0 mismatch）。",
+    "精度：论文式截断 tone SQNR 83.3 dB、stream SQNR 最低 84.8 dB；对照统一字长约 57.7 dB（高约 25 dB）。",
+    "拓扑差异（PPA 不完全可比）：实现为偶/奇双 lane 各 512 点 radix-2 延迟换向流水 + 合并级，与论文前馈 MDC 直接 1024 域分解数学等价但乘法器/换向组织不同。",
+    "同工艺 65nm 标准单元库缺失 → 同工艺 PPA 标受阻；跨工艺基线单列，不与论文数值混排。",
+    "功耗为逻辑综合无向量估算，未做版图寄生与向量功耗仿真（L2/L3 项）。"
+  ]
+}
